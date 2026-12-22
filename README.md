@@ -1,101 +1,101 @@
-# AlEnezi Tool: aka SITE
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
+    <img src="about/logo.svg" height="84" alt="AlEnezi Tool">
+  </picture>
+</p>
+<!-- /logo -->
 
-> **All-in-one CTF terminal toolkit. One script. Every category.**
+# AlEnezi Tool
 
-```
-    ▄▄▄       ██▓    ▓█████  ███▄    █ ▓█████ ▒███████▒ ██▓
-   ▒████▄    ▓██▒    ▓█   ▀  ██ ▀█   █ ▓█   ▀ ▒ ▒ ▒ ▄▀░▓██▒
-   ▒██  ▀█▄  ▒██░    ▒███   ▓██  ▀█ ██▒▒███   ░ ▒ ▄▀▒░ ▒██▒
-   ░██▄▄▄▄██ ▒██░    ▒▓█  ▄ ▓██▒  ▐▌██▒▒▓█  ▄  ▄▀▒   ░ ░██░
-    ▓█   ▓██▒░██████▒░▒████▒▒██░   ▓██░░▒████▒▒███████▒ ░██░
+One Bash menu for capture the flag competitions. It asks for a file, a text or a target, writes the command, runs it and keeps a log of what you ran. Its other name is SITE.
 
-         AlEnezi Tool  aka  S I T E  — CTF Toolkit v2.0
-```
+It is for competitions, for learning, and for systems you own or have written permission to test. Testing a system without permission is a crime in Kuwait and across the Gulf, whatever the intention.
 
----
-
-## Quick Start
+## Run it
 
 ```bash
-git clone https://github.com/SiteQ8/alenezi-tool
+git clone https://github.com/SiteQ8/alenezi-tool.git
 cd alenezi-tool
-chmod +x alenezi.sh
-./alenezi.sh
+bash alenezi.sh
 ```
 
-No installation required. Pure bash.
-
----
-
-## Modules
-
-| # | Module | Tools Covered |
-|---|--------|--------------|
-| 1 | **Recon & Enumeration** | nmap (9 modes), masscan, OS detection, vuln scripts |
-| 2 | **Web Exploitation** | gobuster, ffuf, nikto, sqlmap, LFI, SSRF, PHP filters, VHost |
-| 3 | **Crypto & Encoding** | Base64, Hex, ROT-N, XOR brute, Vigenere, Morse, JWT, RSA, AES |
-| 4 | **Steganography** | binwalk, steghide, zsteg, exiftool, foremost, magic bytes |
-| 5 | **Forensics & Memory** | volatility, tshark/pcap, foremost, zip cracking |
-| 6 | **Binary Exploit / PWN** | checksec, GDB, ROPgadget, shellcode library, ret2libc template |
-| 7 | **Password Cracking** | hashcat (wordlist/rules/mask), john, hydra (SSH/HTTP/FTP) |
-| 8 | **Reverse Engineering** | radare2, objdump, jadx, ltrace, strace, nm |
-| 9 | **Network Tools** | Reverse shell generator, netcat, socat port forward, bind shells |
-| 0 | **Notes & Flag Tracker** | Capture flags, session notes, command log |
-| r | **Quick Reference** | Linux/Windows PrivEsc, SQLi/XSS payloads, GTFObins, file transfer |
-
----
-
-## Recommended Tool Install (Debian/Ubuntu/Kali)
+It needs Bash 4 or later, and Python 3 for many of the text conversions. The menus call other programs, so install the ones you use. On Kali most of them are there already. On Debian and Ubuntu:
 
 ```bash
-sudo apt update && sudo apt install -y \
-  nmap masscan gobuster dirb nikto curl wget sqlmap \
-  hydra john hashcat \
-  binwalk steghide exiftool foremost \
-  gdb ltrace strace objdump readelf \
-  openssl python3 netcat-openbsd socat \
-  tshark tcpdump radare2 ffuf
+sudo apt install nmap masscan gobuster dirb nikto sqlmap ffuf \
+  hydra john hashcat binwalk steghide libimage-exiftool-perl foremost \
+  gdb ltrace strace binutils xxd openssl socat netcat-openbsd tshark
 ```
 
-Python extras:
-```bash
-pip3 install pwntools gmpy2 sympy
-```
+The RSA helper needs two Python packages: `pip3 install sympy gmpy2`.
 
----
+## The menus
 
-## Features
+| Key | Menu | What it runs |
+|---|---|---|
+| 1 | Recon and enumeration | Eight `nmap` scans and a `masscan` sweep |
+| 2 | Web exploitation | `gobuster`, `dirb`, `ffuf`, `nikto` and `sqlmap`, and `curl` requests for headers, methods, file inclusion, SSRF and redirects |
+| 3 | Crypto and encoding | Base64, hex, binary, decimal, URL, HTML and Morse, then Caesar, Vigenere, Atbash, XOR, JWT, hashes, small RSA and AES |
+| 4 | Steganography | `strings`, `xxd`, `binwalk`, `steghide`, `zsteg`, `exiftool`, `foremost` |
+| 5 | Forensics and memory | Deleted files, disk images, archives, packet captures with `tshark`, and Volatility |
+| 6 | Binary exploitation | `checksec`, `readelf`, `objdump`, `ltrace`, `strace`, `gdb`, and templates to study |
+| 7 | Password cracking | `hashcat`, `john`, and `hydra` for SSH, web forms, FTP and Telnet |
+| 8 | Reverse engineering | `radare2`, `objdump`, `strace`, `ltrace`, `jadx`, `nm`, and Python bytecode |
+| 9 | Network tools | `netcat`, `socat`, DNS, WHOIS and `traceroute` |
+| 0 | Notes and flags | Writes a note, saves a flag, and shows the log of the session |
+| r | Quick reference | Privilege escalation lists for Linux and Windows, ports, SQL injection and XSS lines, file transfer |
 
-- **Global target**: set once, reuse across all modules (`t` from main menu)
-- **Session log**: every command logged to `~/.alenezi_session.log`
-- **Flag tracker**: save flags as you capture them, count shown on banner
-- **Notes**: keep recon notes within the tool
-- **Tool checker**: scan your system for missing tools with one keypress (`c`)
-- **No deps**: runs on any bash 4+ system
+`t` sets a target that the recon menu offers you again, `c` checks which programs are installed, and `q` quits.
 
----
+It keeps three files in your home folder: `.alenezi_notes.txt`, `.alenezi_flags.txt` and `.alenezi_session.log`. The last one holds every command the menus ran, with whatever you typed in it.
 
-## Files Created
+## Limits
 
-| File | Purpose |
-|------|---------|
-| `~/.alenezi_notes.txt` | Session notes |
-| `~/.alenezi_flags.txt` | Captured flags |
-| `~/.alenezi_session.log` | Command history |
+- Known fault: the script ends when a program it calls is missing or returns an error, so install a program before you choose its menu.
+- Known fault: the check of installed programs (`c`) stops at the first one.
+- Known fault: the list of all Caesar shifts is wrong for letters that pass Z. The single shift, choice 6 in the same menu, is right.
+- What you type goes into the command as it is. Do not paste text from a source you do not trust.
 
----
+<!-- about -->
+## The author and the book
 
-## Legal
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-This tool is intended for **legal CTF competitions, authorized penetration testing, and educational use only.**  
-The author is not responsible for misuse. Always get permission before testing any system.
+AlEnezi Tool is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
----
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When competitions bring in a new kind of challenge the menu gets a section for it, and the book then says what a competitor should learn to prepare for it. It adds:
 
-## Author
+- Worked examples of encodings and old ciphers, from Base64 to Vigenere (chapter 7, Cryptography and Trust Infrastructure)
+- Examining an unknown file step by step: its type, its text, then what is hidden in it (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- The kinds of challenge in a capture the flag competition and the tools of each (chapter 21, People, Culture and Workforce)
 
-**AlEnezi**, made for winning CTFs.
+<br clear="both">
 
----
+<div dir="rtl">
 
-*"One tool. Every category. Capture the flag."*
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+AlEnezi Tool قائمة واحدة بلغة Bash لمسابقات التقاط العلم، تسألك عن الملف أو النص أو الهدف ثم تكتب الأمر وتشغله وتحفظه في سجل.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين تأتي المسابقات بنوع جديد من التحديات يضاف له قسم في القائمة، ثم يذكر الكتاب ما يحتاج إليه المتسابق ليستعد له.
+
+- أمثلة على الترميز والتشفير القديم، من Base64 إلى شفرة فيجنير (الفصل 5، التشفير)
+- فحص ملف مجهول خطوة خطوة، نوعه ثم نصوصه ثم ما خفي داخله (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+- فئات التحديات في مسابقات التقاط العلم وأدوات كل فئة (الفصل 19، المسيرة المهنية في أمن المعلومات)
+
+<br clear="both">
+
+</div>
+<!-- /about -->
+
+## License
+
+MIT, see [LICENSE](LICENSE).

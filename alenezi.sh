@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ╔══════════════════════════════════════════════════════════════════════╗
 # ║         AlEnezi Tool - ALL-IN-ONE CTF TERMINAL TOOLKIT              ║
-# ║         aka  S I T E  |  github.com/AlEnezi                         ║
+# ║         aka  S I T E  |  github.com/SiteQ8/alenezi-tool             ║
 # ╚══════════════════════════════════════════════════════════════════════╝
 # Version: 2.0 | Author: AlEnezi
 
