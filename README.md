@@ -31,6 +31,8 @@ sudo apt install nmap masscan gobuster dirb nikto sqlmap ffuf \
 
 The RSA helper needs two Python packages: `pip3 install sympy gmpy2`.
 
+A small test walks through the menu and compares its answers, without scanning anything: `bash tests/menu.sh`.
+
 ## The menus
 
 | Key | Menu | What it runs |
@@ -53,9 +55,8 @@ It keeps three files in your home folder: `.alenezi_notes.txt`, `.alenezi_flags.
 
 ## Limits
 
-- Known fault: the script ends when a program it calls is missing or returns an error, so install a program before you choose its menu.
-- Known fault: the check of installed programs (`c`) stops at the first one.
-- Known fault: the list of all Caesar shifts is wrong for letters that pass Z. The single shift, choice 6 in the same menu, is right.
+- When a program is missing or ends with an error the menu says so and goes on. It does not install anything for you.
+- `c` looks for a program by its usual name, so one that is installed under another name is counted as missing.
 - What you type goes into the command as it is. Do not paste text from a source you do not trust.
 
 <!-- about -->

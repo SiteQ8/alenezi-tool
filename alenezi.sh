@@ -5,7 +5,8 @@
 # ╚══════════════════════════════════════════════════════════════════════╝
 # Version: 2.0 | Author: AlEnezi
 
-set -euo pipefail
+# Without -e: a program that is missing or fails must not end the menu
+set -uo pipefail
 IFS=$'\n\t'
 
 # ─── COLORS & STYLES ────────────────────────────────────────────────
@@ -37,25 +38,25 @@ banner() {
   cat << 'EOF'
   ╔══════════════════════════════════════════════════════════════════════════╗
   ║                                                                          ║
-  ║    ▄▄▄       ██▓    ▓█████  ███▄    █ ▓█████ ▒███████▒ ██▓             ║
-  ║   ▒████▄    ▓██▒    ▓█   ▀  ██ ▀█   █ ▓█   ▀ ▒ ▒ ▒ ▄▀░▓██▒            ║
-  ║   ▒██  ▀█▄  ▒██░    ▒███   ▓██  ▀█ ██▒▒███   ░ ▒ ▄▀▒░ ▒██▒            ║
-  ║   ░██▄▄▄▄██ ▒██░    ▒▓█  ▄ ▓██▒  ▐▌██▒▒▓█  ▄  ▄▀▒   ░ ░██░            ║
-  ║    ▓█   ▓██▒░██████▒░▒████▒▒██░   ▓██░░▒████▒▒███████▒ ░██░            ║
-  ║    ▒▒   ▓▒█░░ ▒░▓  ░░░ ▒░ ░░ ▒░   ▒ ▒ ░░ ▒░ ░░▒▒ ▓░▒░▒ ░▓             ║
-  ║     ▒   ▒▒ ░░ ░ ▒  ░ ░ ░  ░░ ░░   ░ ▒░ ░ ░  ░░░▒ ▒ ░ ▒  ▒ ░          ║
-  ║     ░   ▒     ░ ░      ░      ░   ░ ░    ░   ░ ░ ░ ░ ░  ▒ ░           ║
-  ║         ░  ░    ░  ░   ░  ░         ░    ░  ░  ░ ░      ░             ║
+  ║    ▄▄▄       ██▓    ▓█████  ███▄    █ ▓█████ ▒███████▒ ██▓               ║
+  ║   ▒████▄    ▓██▒    ▓█   ▀  ██ ▀█   █ ▓█   ▀ ▒ ▒ ▒ ▄▀░▓██▒               ║
+  ║   ▒██  ▀█▄  ▒██░    ▒███   ▓██  ▀█ ██▒▒███   ░ ▒ ▄▀▒░ ▒██▒               ║
+  ║   ░██▄▄▄▄██ ▒██░    ▒▓█  ▄ ▓██▒  ▐▌██▒▒▓█  ▄  ▄▀▒   ░ ░██░               ║
+  ║    ▓█   ▓██▒░██████▒░▒████▒▒██░   ▓██░░▒████▒▒███████▒ ░██░              ║
+  ║    ▒▒   ▓▒█░░ ▒░▓  ░░░ ▒░ ░░ ▒░   ▒ ▒ ░░ ▒░ ░░▒▒ ▓░▒░▒ ░▓                ║
+  ║     ▒   ▒▒ ░░ ░ ▒  ░ ░ ░  ░░ ░░   ░ ▒░ ░ ░  ░░░▒ ▒ ░ ▒  ▒ ░              ║
+  ║     ░   ▒     ░ ░      ░      ░   ░ ░    ░   ░ ░ ░ ░ ░  ▒ ░              ║
+  ║         ░  ░    ░  ░   ░  ░         ░    ░  ░  ░ ░      ░                ║
   ║                                                                          ║
-  ║          ████████╗ ██████╗  ██████╗ ██╗                                 ║
-  ║             ██╔══╝██╔═══██╗██╔═══██╗██║                                 ║
-  ║             ██║   ██║   ██║██║   ██║██║                                 ║
-  ║             ██║   ██║   ██║██║   ██║██║                                 ║
-  ║             ██║   ╚██████╔╝╚██████╔╝███████╗                            ║
-  ║             ╚═╝    ╚═════╝  ╚═════╝ ╚══════╝                            ║
+  ║          ████████╗ ██████╗  ██████╗ ██╗                                  ║
+  ║             ██╔══╝██╔═══██╗██╔═══██╗██║                                  ║
+  ║             ██║   ██║   ██║██║   ██║██║                                  ║
+  ║             ██║   ██║   ██║██║   ██║██║                                  ║
+  ║             ██║   ╚██████╔╝╚██████╔╝███████╗                             ║
+  ║             ╚═╝    ╚═════╝  ╚═════╝ ╚══════╝                             ║
   ║                                                                          ║
-  ║         ☠  AlEnezi Tool  aka  S I T E  — CTF Toolkit  ☠                ║
-  ║              github.com/AlEnezi  |  v2.0                                ║
+  ║         ☠  AlEnezi Tool  aka  S I T E  — CTF Toolkit  ☠                  ║
+  ║              github.com/SiteQ8  |  v2.0                                  ║
   ╚══════════════════════════════════════════════════════════════════════════╝
 EOF
   echo -e "${NC}"
@@ -79,7 +80,7 @@ info() { echo -e "  ${CB}[➤]${NC} $*"; }
 warn() { echo -e "  ${YB}[!]${NC} $*"; }
 ask()  { echo -ne "  ${MB}[?]${NC} $1 "; }
 
-pause()    { echo ""; ask "Press ENTER to continue..."; read -r; }
+pause()    { echo ""; ask "Press ENTER to continue..."; read -r || exit 0; }
 log_cmd()  { echo "[$(date '+%H:%M:%S')] $*" >> "$SESSION_LOG"; }
 
 check_tool() {
@@ -98,8 +99,13 @@ run_cmd() {
   log_cmd "$*"
   echo -e "  ${DIM}$(printf '─%.0s' {1..60})${NC}"
   eval "$@" 2>&1 | sed 's/^/  /'
+  local code=${PIPESTATUS[0]}
   echo -e "  ${DIM}$(printf '─%.0s' {1..60})${NC}"
-  ok "$label done."
+  case "$code" in
+    0|141) ok "$label done." ;;   # 141: head had the lines it wanted and closed the pipe
+    127)   err "$label did not run: a program it needs is not installed." ;;
+    *)     warn "$label ended with code $code: an error, or nothing found." ;;
+  esac
 }
 
 # ─── TOOL CHECK ─────────────────────────────────────────────────────
@@ -110,19 +116,19 @@ menu_toolcheck() {
     binwalk steghide exiftool foremost strings xxd \
     gdb ltrace strace objdump readelf \
     openssl base64 python3 ruby perl \
-    netcat nc socat metasploit-framework \
+    netcat nc socat msfconsole \
     wireshark tshark tcpdump \
     volatility volatility3 \
     radare2 ghidra jadx \
     ffuf wfuzz \
-    pwntools ROPgadget \
+    pwn ROPgadget \
     git docker)
   
   echo -e "  ${YB}Checking $(echo ${tools[@]} | wc -w) tools...${NC}"
   echo ""
   local have=0 miss=0
   for t in "${tools[@]}"; do
-    if check_tool "$t"; then ((have++)); else ((miss++)); fi
+    if check_tool "$t"; then have=$((have+1)); else miss=$((miss+1)); fi
   done
   echo ""
   ok "Installed: ${GB}$have${NC}   Missing: ${RB}$miss${NC}"
@@ -283,7 +289,7 @@ menu_crypto() {
       1)
         ask "Encode(e) or Decode(d)?"; read -r mode
         ask "Input:"; read -r input
-        if [[ "$mode" == "e" ]]; then echo "$input" | base64
+        if [[ "$mode" == "e" ]]; then echo -n "$input" | base64
         else echo "$input" | base64 -d 2>/dev/null || echo "$input" | base64 -d -i 2>/dev/null; fi
         ;;
       2)
@@ -368,7 +374,7 @@ print(r)"
         ;;
       13)
         ask "Input:"; read -r input
-        echo "$input" | tr 'A-Za-z' 'Z-Az-a'
+        echo "$input" | tr 'A-Za-z' 'ZYXWVUTSRQPONMLKJIHGFEDCBAzyxwvutsrqponmlkjihgfedcba'
         ;;
       14)
         ask "Morse (dots/dashes, space between letters, / between words):"; read -r morse
@@ -441,9 +447,9 @@ else: print('Could not factor n')
       19)
         ask "Input:"; read -r input
         echo -e "  ${YB}All Caesar rotations:${NC}"
+        local up=ABCDEFGHIJKLMNOPQRSTUVWXYZ low=abcdefghijklmnopqrstuvwxyz
         for i in $(seq 1 25); do
-          r=$(echo "$input" | tr 'A-Za-z' "$(echo {A..Z} {a..z} | tr -d ' ' | cut -c$((i+1))-52$i)" 2>/dev/null || \
-              python3 -c "s='$input';n=$i;print(''.join(chr((ord(c)-65+n)%26+65) if c.isupper() else chr((ord(c)-97+n)%26+97) if c.islower() else c for c in s))")
+          r=$(echo "$input" | tr 'A-Za-z' "${up:i}${up:0:i}${low:i}${low:0:i}")
           printf "  ROT-%-2d: %s\n" "$i" "$r"
         done
         ;;
@@ -471,6 +477,7 @@ menu_stego() {
       1)  run_cmd "strings" "strings '$f' | grep -v '^.\{1\}$' | head -200" ;;
       2)
         ask "Bytes to dump [all]:"; read -r n
+        [[ "$n" =~ ^[0-9]+$ ]] || n=""
         [[ -z "$n" ]] && run_cmd "xxd" "xxd '$f'" || run_cmd "xxd" "xxd '$f' | head -$((n/16+1))"
         ;;
       3)  run_cmd "binwalk" "binwalk '$f'" ;;
@@ -1187,7 +1194,7 @@ main_menu() {
     echo ""
     echo -e "  ${DIM}[q] Quit${NC}"
     echo ""
-    ask "AlEnezi awaits your command:"; read -r choice
+    ask "AlEnezi awaits your command:"; read -r choice || exit 0
     case "$choice" in
       1)  menu_recon ;;
       2)  menu_web ;;
@@ -1210,7 +1217,7 @@ main_menu() {
         clear
         echo -e "\n  ${CB}☠  AlEnezi Tool signing off. GG and GL!  ☠${NC}\n"
         echo -e "  ${DIM}Flags captured: $(wc -l < "$FLAGS_FILE")   Session: $(wc -l < "$SESSION_LOG") commands${NC}"
-        echo -e "  ${DIM}github.com/AlEnezi${NC}\n"
+        echo -e "  ${DIM}github.com/SiteQ8${NC}\n"
         exit 0
         ;;
       *)
