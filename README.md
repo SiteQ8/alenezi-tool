@@ -66,7 +66,7 @@ It keeps three files in your home folder: `.alenezi_notes.txt`, `.alenezi_flags.
 
 AlEnezi Tool is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When competitions bring in a new kind of challenge the menu gets a section for it, and the book then says what a competitor should learn to prepare for it. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The sections of the menu are the kinds of challenge that competitions bring. Each one that is added has its match in the book, in what a competitor should learn to prepare for it. It adds:
 
 - Worked examples of encodings and old ciphers, from Base64 to Vigenere (chapter 7, Cryptography and Trust Infrastructure)
 - Examining an unknown file step by step: its type, its text, then what is hidden in it (chapter 19, Security Operations, Threat Intelligence and Incident Response)
@@ -86,7 +86,7 @@ Its information is used to update his textbook, [Cybersecurity in the Gulf](http
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين تأتي المسابقات بنوع جديد من التحديات يضاف له قسم في القائمة، ثم يذكر الكتاب ما يحتاج إليه المتسابق ليستعد له.
+أقسام القائمة هي أنواع التحديات في المسابقات، فكل قسم يضاف إليها يقابله في الكتاب ما ينبغي أن يتعلمه المتسابق ليستعد له.
 
 - أمثلة على الترميز والتشفير القديم، من Base64 إلى شفرة فيجنير (الفصل 5، التشفير)
 - فحص ملف مجهول خطوة بعد خطوة، من نوعه إلى نصوصه إلى ما أخفي داخله (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
