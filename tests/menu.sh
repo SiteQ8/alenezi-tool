@@ -28,6 +28,7 @@ walk '3\n6\nXYZ abc\n3\n\n0\nq\n'; has "Caesar, one shift" "ABC def"
 walk '3\n13\nXYZ abc\n\n0\nq\n'; has "Atbash" "CBA zyx"
 walk '3\n1\ne\nKuwait\n\n0\nq\n'; has "Base64" "S3V3YWl0"
 walk '3\n12\nLXFOPV EFRNHR\nLEMON\n\n0\nq\n'; has "Vigenere" "ATTACK ATDAWN"
+walk '3\n9\neyJhbGciOiJub25lIn0.eyJ1c2VyIjoic2FyYT8-fn4ifQ.\n\n0\nq\n'; has "JWT with a dash in it" '"user": "sara?>~~"'
 
 echo "$PASSED passed, $FAILED failed"
 [[ $FAILED -eq 0 ]]

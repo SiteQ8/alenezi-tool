@@ -269,6 +269,13 @@ menu_web() {
 }
 
 # ─── 3. CRYPTO & ENCODING ───────────────────────────────────────────
+# The Base64 of a JWT writes - and _ for + and /, and leaves out the = at its end
+b64url() {
+  local s; s=$(tr '_-' '/+' <<< "$1")
+  while (( ${#s} % 4 )); do s+="="; done
+  base64 -d <<< "$s" 2>/dev/null
+}
+
 menu_crypto() {
   while true; do
     hdr "CRYPTO & ENCODING"
@@ -340,8 +347,8 @@ print(r)"
         ;;
       9)
         ask "JWT token:"; read -r jwt
-        echo -e "\n  ${YB}Header:${NC}"; echo "${jwt}" | cut -d'.' -f1 | base64 -d 2>/dev/null | python3 -m json.tool 2>/dev/null
-        echo -e "\n  ${YB}Payload:${NC}"; echo "${jwt}" | cut -d'.' -f2 | base64 -d 2>/dev/null | python3 -m json.tool 2>/dev/null
+        echo -e "\n  ${YB}Header:${NC}"; b64url "$(cut -d'.' -f1 <<< "$jwt")" | python3 -m json.tool 2>/dev/null
+        echo -e "\n  ${YB}Payload:${NC}"; b64url "$(cut -d'.' -f2 <<< "$jwt")" | python3 -m json.tool 2>/dev/null
         ;;
       10)
         ask "Decimal values (space-separated):"; read -r dec
