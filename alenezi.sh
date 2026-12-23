@@ -261,7 +261,7 @@ menu_web() {
         ;;
       15)
         ask "URL with ?redirect=FUZZ:"; read -r url
-        run_cmd "Open Redirect" "curl -sI '${url}http://evil.com' | grep -i location"
+        run_cmd "Open Redirect" "curl -sI '${url}http://evil.example' | grep -i location"
         ;;
     esac
     pause
