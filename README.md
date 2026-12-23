@@ -1,15 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="AlEnezi Tool">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> AlEnezi Tool
 
-# AlEnezi Tool
+<!-- film -->
+![Ten seconds of AlEnezi Tool: a clue goes into 3 and 19, one of twenty-five lines makes sense, and the flag is saved with 0 and 3](about/flow.gif)
 
-One Bash menu for capture the flag competitions. It asks for a file, a text or a target, writes the command, runs it and keeps a log of what you ran. Its other name is SITE.
+One menu for the tools of a capture the flag.
+
+**[How it works](https://github.3li.info/alenezi-tool/)** | [بالعربية](#بالعربية)
+<!-- /film -->
+
+It is one Bash script. It asks for a file, a text or a target, writes the command, runs it, and keeps a log of the programs it ran. Its other name is SITE.
 
 It is for competitions, for learning, and for systems you own or have written permission to test. Testing a system without permission is a crime in Kuwait and across the Gulf, whatever the intention.
 
@@ -51,46 +50,41 @@ A small test walks through the menu and compares its answers, without scanning a
 
 `t` sets a target that the recon menu offers you again, `c` checks which programs are installed, and `q` quits.
 
-It keeps three files in your home folder: `.alenezi_notes.txt`, `.alenezi_flags.txt` and `.alenezi_session.log`. The last one holds every command the menus ran, with whatever you typed in it.
+It keeps three files in your home folder: `.alenezi_notes.txt`, `.alenezi_flags.txt` and `.alenezi_session.log`. The last one holds every program the menus ran, with whatever you typed in the command.
 
 ## Limits
 
 - When a program is missing or ends with an error the menu says so and goes on. It does not install anything for you.
+- The log holds the programs the menus ran. What a menu works out by itself, such as the text conversions of menu 3, is not in it.
 - `c` looks for a program by its usual name, so one that is installed under another name is counted as missing.
 - What you type goes into the command as it is. Do not paste text from a source you do not trust.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-AlEnezi Tool is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Chapter 7 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), explains the encodings and old ciphers of menu 3. Chapter 19 examines an unknown file in the order of menus 4 and 5, and chapter 21 goes through the kinds of challenge a contest brings.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The sections of the menu are the kinds of challenge that competitions bring. Each one that is added has its match in the book, in what a competitor should learn to prepare for it. It adds:
-
-- Worked examples of encodings and old ciphers, from Base64 to Vigenere (chapter 7, Cryptography and Trust Infrastructure)
-- Examining an unknown file step by step: its type, its text, then what is hidden in it (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- The kinds of challenge in a capture the flag competition and the tools of each (chapter 21, People, Culture and Workforce)
+AlEnezi Tool is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+قائمة واحدة لأدوات مسابقات التقاط العلم.
 
-&rlm;AlEnezi Tool قائمة واحدة بلغة Bash لمسابقات التقاط العلم، تسألك عن الملف أو النص أو الهدف ثم تكتب الأمر وتشغله وتحفظه في سجل.
+**[شرحها](https://github.3li.info/alenezi-tool/ar/)**
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+يشرح الفصل الخامس من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) الترميز والشفرات القديمة التي في القائمة 3، ويفحص الفصل الخامس عشر ملفا مجهولا بترتيب القائمتين 4 و5، ويمر الفصل التاسع عشر على أنواع التحديات في المسابقات وأدوات كل نوع.
 
-أقسام القائمة هي أنواع التحديات في المسابقات، فكل قسم يضاف إليها يقابله في الكتاب ما ينبغي أن يتعلمه المتسابق ليستعد له.
-
-- أمثلة على الترميز والتشفير القديم، من Base64 إلى شفرة فيجنير (الفصل 5، التشفير)
-- فحص ملف مجهول خطوة بعد خطوة، من نوعه إلى نصوصه إلى ما أخفي داخله (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-- فئات التحديات في مسابقات التقاط العلم وأدوات كل فئة (الفصل 19، المسيرة المهنية في أمن المعلومات)
+&rlm;AlEnezi Tool من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

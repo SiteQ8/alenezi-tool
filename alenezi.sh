@@ -37,26 +37,10 @@ banner() {
   echo -e "${CB}"
   cat << 'EOF'
   ╔══════════════════════════════════════════════════════════════════════════╗
+  ║   ▄▀█ █   █▀▀ █▄ █ █▀▀ ▀█ █   ▀█▀ █▀█ █▀█ █                              ║
+  ║   █▀█ █▄▄ ██▄ █ ▀█ ██▄ █▄ █    █  █▄█ █▄█ █▄▄                            ║
   ║                                                                          ║
-  ║    ▄▄▄       ██▓    ▓█████  ███▄    █ ▓█████ ▒███████▒ ██▓               ║
-  ║   ▒████▄    ▓██▒    ▓█   ▀  ██ ▀█   █ ▓█   ▀ ▒ ▒ ▒ ▄▀░▓██▒               ║
-  ║   ▒██  ▀█▄  ▒██░    ▒███   ▓██  ▀█ ██▒▒███   ░ ▒ ▄▀▒░ ▒██▒               ║
-  ║   ░██▄▄▄▄██ ▒██░    ▒▓█  ▄ ▓██▒  ▐▌██▒▒▓█  ▄  ▄▀▒   ░ ░██░               ║
-  ║    ▓█   ▓██▒░██████▒░▒████▒▒██░   ▓██░░▒████▒▒███████▒ ░██░              ║
-  ║    ▒▒   ▓▒█░░ ▒░▓  ░░░ ▒░ ░░ ▒░   ▒ ▒ ░░ ▒░ ░░▒▒ ▓░▒░▒ ░▓                ║
-  ║     ▒   ▒▒ ░░ ░ ▒  ░ ░ ░  ░░ ░░   ░ ▒░ ░ ░  ░░░▒ ▒ ░ ▒  ▒ ░              ║
-  ║     ░   ▒     ░ ░      ░      ░   ░ ░    ░   ░ ░ ░ ░ ░  ▒ ░              ║
-  ║         ░  ░    ░  ░   ░  ░         ░    ░  ░  ░ ░      ░                ║
-  ║                                                                          ║
-  ║          ████████╗ ██████╗  ██████╗ ██╗                                  ║
-  ║             ██╔══╝██╔═══██╗██╔═══██╗██║                                  ║
-  ║             ██║   ██║   ██║██║   ██║██║                                  ║
-  ║             ██║   ██║   ██║██║   ██║██║                                  ║
-  ║             ██║   ╚██████╔╝╚██████╔╝███████╗                             ║
-  ║             ╚═╝    ╚═════╝  ╚═════╝ ╚══════╝                             ║
-  ║                                                                          ║
-  ║         ☠  AlEnezi Tool  aka  S I T E  — CTF Toolkit  ☠                  ║
-  ║              github.com/SiteQ8  |  v2.0                                  ║
+  ║   AlEnezi Tool aka S I T E, CTF Toolkit  |  github.com/SiteQ8  |  v2.0   ║
   ╚══════════════════════════════════════════════════════════════════════════╝
 EOF
   echo -e "${NC}"
@@ -69,7 +53,7 @@ EOF
 
 hdr() {
   echo ""
-  echo -e "  ${BG_K}${CB}  ⚔  $1  ${NC}"
+  echo -e "  ${BG_K}${CB}  $1  ${NC}"
   echo -e "  ${DIM}${C}$(printf '─%.0s' {1..60})${NC}"
   echo ""
 }
@@ -78,7 +62,7 @@ ok()   { echo -e "  ${GB}[✔]${NC} $*"; }
 err()  { echo -e "  ${RB}[✘]${NC} $*"; }
 info() { echo -e "  ${CB}[➤]${NC} $*"; }
 warn() { echo -e "  ${YB}[!]${NC} $*"; }
-ask()  { echo -ne "  ${MB}[?]${NC} $1 "; }
+ask()  { echo -ne "  ${CB}[?]${NC} $1 "; }
 
 pause()    { echo ""; ask "Press ENTER to continue..."; read -r || exit 0; }
 log_cmd()  { echo "[$(date '+%H:%M:%S')] $*" >> "$SESSION_LOG"; }
@@ -174,14 +158,14 @@ menu_recon() {
 menu_web() {
   while true; do
     hdr "WEB EXPLOITATION"
-    echo -e "  ${CB}1${NC}) Directory Bruteforce (gobuster)   ${CB}9${NC})  HTTP Methods Enum"
-    echo -e "  ${CB}2${NC}) Dir Scan (dirb)                   ${CB}10${NC}) Nikto Full Scan"
-    echo -e "  ${CB}3${NC}) Fuzzing (ffuf)                    ${CB}11${NC}) SQLMap (URL)"
-    echo -e "  ${CB}4${NC}) GET Request (curl)                ${CB}12${NC}) LFI Wordlist Fuzz"
-    echo -e "  ${CB}5${NC}) POST Request (curl)               ${CB}13${NC}) PHP Filter Base64"
-    echo -e "  ${CB}6${NC}) Headers & Cookies                 ${CB}14${NC}) SSRF Test"
-    echo -e "  ${CB}7${NC}) Subdomain Enum                    ${CB}15${NC}) Open Redirect"
-    echo -e "  ${CB}8${NC}) Virtual Host Enum                 ${CB}0${NC})  ← Back"
+    echo -e "  ${YB}1${NC}) Directory Bruteforce (gobuster)   ${YB}9${NC})  HTTP Methods Enum"
+    echo -e "  ${YB}2${NC}) Dir Scan (dirb)                   ${YB}10${NC}) Nikto Full Scan"
+    echo -e "  ${YB}3${NC}) Fuzzing (ffuf)                    ${YB}11${NC}) SQLMap (URL)"
+    echo -e "  ${YB}4${NC}) GET Request (curl)                ${YB}12${NC}) LFI Wordlist Fuzz"
+    echo -e "  ${YB}5${NC}) POST Request (curl)               ${YB}13${NC}) PHP Filter Base64"
+    echo -e "  ${YB}6${NC}) Headers & Cookies                 ${YB}14${NC}) SSRF Test"
+    echo -e "  ${YB}7${NC}) Subdomain Enum                    ${YB}15${NC}) Open Redirect"
+    echo -e "  ${YB}8${NC}) Virtual Host Enum                 ${YB}0${NC})  ← Back"
     echo ""
     ask "Choose:"; read -r c
     [[ "$c" == "0" ]] && return
@@ -279,16 +263,16 @@ b64url() {
 menu_crypto() {
   while true; do
     hdr "CRYPTO & ENCODING"
-    echo -e "  ${GB}1${NC})  Base64 Encode/Decode             ${GB}11${NC}) XOR Brute (1 byte)"
-    echo -e "  ${GB}2${NC})  Hex Encode/Decode                ${GB}12${NC}) Vigenere Decrypt"
-    echo -e "  ${GB}3${NC})  Binary to ASCII                  ${GB}13${NC}) Atbash Cipher"
-    echo -e "  ${GB}4${NC})  ASCII to Binary                  ${GB}14${NC}) Morse Code Decode"
-    echo -e "  ${GB}5${NC})  ROT13                            ${GB}15${NC}) Hash Identify"
-    echo -e "  ${GB}6${NC})  ROT-N (custom)                   ${GB}16${NC}) MD5/SHA Hash"
-    echo -e "  ${GB}7${NC})  URL Encode/Decode                ${GB}17${NC}) RSA Quick Decrypt"
-    echo -e "  ${GB}8${NC})  HTML Entity Decode               ${GB}18${NC}) OpenSSL AES Decrypt"
-    echo -e "  ${GB}9${NC})  JWT Decode                       ${GB}19${NC}) Caesar All Rotations"
-    echo -e "  ${GB}10${NC}) Decimal ↔ ASCII                  ${GB}0${NC})  ← Back"
+    echo -e "  ${YB}1${NC})  Base64 Encode/Decode             ${YB}11${NC}) XOR Brute (1 byte)"
+    echo -e "  ${YB}2${NC})  Hex Encode/Decode                ${YB}12${NC}) Vigenere Decrypt"
+    echo -e "  ${YB}3${NC})  Binary to ASCII                  ${YB}13${NC}) Atbash Cipher"
+    echo -e "  ${YB}4${NC})  ASCII to Binary                  ${YB}14${NC}) Morse Code Decode"
+    echo -e "  ${YB}5${NC})  ROT13                            ${YB}15${NC}) Hash Identify"
+    echo -e "  ${YB}6${NC})  ROT-N (custom)                   ${YB}16${NC}) MD5/SHA Hash"
+    echo -e "  ${YB}7${NC})  URL Encode/Decode                ${YB}17${NC}) RSA Quick Decrypt"
+    echo -e "  ${YB}8${NC})  HTML Entity Decode               ${YB}18${NC}) OpenSSL AES Decrypt"
+    echo -e "  ${YB}9${NC})  JWT Decode                       ${YB}19${NC}) Caesar All Rotations"
+    echo -e "  ${YB}10${NC}) Decimal ↔ ASCII                  ${YB}0${NC})  ← Back"
     echo ""
     ask "Choose:"; read -r c
     [[ "$c" == "0" ]] && return
@@ -469,12 +453,12 @@ else: print('Could not factor n')
 menu_stego() {
   while true; do
     hdr "STEGANOGRAPHY"
-    echo -e "  ${MB}1${NC})  strings extraction               ${MB}7${NC})  steghide extract"
-    echo -e "  ${MB}2${NC})  xxd hex dump                     ${MB}8${NC})  steghide embed"
-    echo -e "  ${MB}3${NC})  binwalk analyze                  ${MB}9${NC})  zsteg (PNG/BMP LSB)"
-    echo -e "  ${MB}4${NC})  binwalk extract                  ${MB}10${NC}) exiftool metadata"
-    echo -e "  ${MB}5${NC})  file type detection              ${MB}11${NC}) Image magic bytes fix"
-    echo -e "  ${MB}6${NC})  foremost carve                   ${MB}0${NC})  ← Back"
+    echo -e "  ${YB}1${NC})  strings extraction               ${YB}7${NC})  steghide extract"
+    echo -e "  ${YB}2${NC})  xxd hex dump                     ${YB}8${NC})  steghide embed"
+    echo -e "  ${YB}3${NC})  binwalk analyze                  ${YB}9${NC})  zsteg (PNG/BMP LSB)"
+    echo -e "  ${YB}4${NC})  binwalk extract                  ${YB}10${NC}) exiftool metadata"
+    echo -e "  ${YB}5${NC})  file type detection              ${YB}11${NC}) Image magic bytes fix"
+    echo -e "  ${YB}6${NC})  foremost carve                   ${YB}0${NC})  ← Back"
     echo ""
     ask "Choose:"; read -r c
     [[ "$c" == "0" ]] && return
@@ -610,13 +594,13 @@ menu_forensics() {
 menu_pwn() {
   while true; do
     hdr "BINARY EXPLOITATION & PWN"
-    echo -e "  ${RB}1${NC})  checksec (binary protections)   ${RB}8${NC})  pattern create (cyclic)"
-    echo -e "  ${RB}2${NC})  file info + strings              ${RB}9${NC})  pattern offset find"
-    echo -e "  ${RB}3${NC})  readelf sections                 ${RB}10${NC}) ret2libc template"
-    echo -e "  ${RB}4${NC})  objdump disassemble main         ${RB}11${NC}) shellcode (x86/x64)"
-    echo -e "  ${RB}5${NC})  ltrace (lib calls)               ${RB}12${NC}) ROP gadgets"
-    echo -e "  ${RB}6${NC})  strace (syscalls)                ${RB}13${NC}) format string fuzz"
-    echo -e "  ${RB}7${NC})  GDB run w/ PEDA/pwndbg hint      ${RB}0${NC})  ← Back"
+    echo -e "  ${YB}1${NC})  checksec (binary protections)   ${YB}8${NC})  pattern create (cyclic)"
+    echo -e "  ${YB}2${NC})  file info + strings              ${YB}9${NC})  pattern offset find"
+    echo -e "  ${YB}3${NC})  readelf sections                 ${YB}10${NC}) ret2libc template"
+    echo -e "  ${YB}4${NC})  objdump disassemble main         ${YB}11${NC}) shellcode (x86/x64)"
+    echo -e "  ${YB}5${NC})  ltrace (lib calls)               ${YB}12${NC}) ROP gadgets"
+    echo -e "  ${YB}6${NC})  strace (syscalls)                ${YB}13${NC}) format string fuzz"
+    echo -e "  ${YB}7${NC})  GDB run w/ PEDA/pwndbg hint      ${YB}0${NC})  ← Back"
     echo ""
     ask "Choose:"; read -r c
     [[ "$c" == "0" ]] && return
@@ -759,11 +743,11 @@ for i in range(1,20):
 menu_crack() {
   while true; do
     hdr "PASSWORD CRACKING"
-    echo -e "  ${CB}1${NC})  hashcat (auto mode)              ${CB}6${NC})  Online hash lookup"
-    echo -e "  ${CB}2${NC})  john the ripper                  ${CB}7${NC})  Hydra SSH"
-    echo -e "  ${CB}3${NC})  hashcat rules attack             ${CB}8${NC})  Hydra HTTP POST"
-    echo -e "  ${CB}4${NC})  hashcat mask attack              ${CB}9${NC})  Hydra FTP/Telnet"
-    echo -e "  ${CB}5${NC})  crack SSH private key            ${CB}0${NC})  ← Back"
+    echo -e "  ${YB}1${NC})  hashcat (auto mode)              ${YB}6${NC})  Online hash lookup"
+    echo -e "  ${YB}2${NC})  john the ripper                  ${YB}7${NC})  Hydra SSH"
+    echo -e "  ${YB}3${NC})  hashcat rules attack             ${YB}8${NC})  Hydra HTTP POST"
+    echo -e "  ${YB}4${NC})  hashcat mask attack              ${YB}9${NC})  Hydra FTP/Telnet"
+    echo -e "  ${YB}5${NC})  crack SSH private key            ${YB}0${NC})  ← Back"
     echo ""
     ask "Choose:"; read -r c
     [[ "$c" == "0" ]] && return
@@ -832,11 +816,11 @@ menu_crack() {
 menu_rev() {
   while true; do
     hdr "REVERSE ENGINEERING"
-    echo -e "  ${GB}1${NC})  file + strings analysis          ${GB}6${NC})  Java decompile (jadx)"
-    echo -e "  ${GB}2${NC})  objdump full disassembly         ${GB}7${NC})  Python pyc decompile"
-    echo -e "  ${GB}3${NC})  radare2 quick analysis           ${GB}8${NC})  ELF header dump"
-    echo -e "  ${GB}4${NC})  strace+ltrace combo              ${GB}9${NC})  nm symbols"
-    echo -e "  ${GB}5${NC})  find hardcoded strings/creds     ${GB}0${NC})  ← Back"
+    echo -e "  ${YB}1${NC})  file + strings analysis          ${YB}6${NC})  Java decompile (jadx)"
+    echo -e "  ${YB}2${NC})  objdump full disassembly         ${YB}7${NC})  Python pyc decompile"
+    echo -e "  ${YB}3${NC})  radare2 quick analysis           ${YB}8${NC})  ELF header dump"
+    echo -e "  ${YB}4${NC})  strace+ltrace combo              ${YB}9${NC})  nm symbols"
+    echo -e "  ${YB}5${NC})  find hardcoded strings/creds     ${YB}0${NC})  ← Back"
     echo ""
     ask "Choose:"; read -r c
     [[ "$c" == "0" ]] && return
@@ -887,11 +871,11 @@ menu_rev() {
 menu_network() {
   while true; do
     hdr "NETWORK TOOLS"
-    echo -e "  ${BB}1${NC})  netcat listener                  ${BB}6${NC})  Port forward (socat)"
-    echo -e "  ${BB}2${NC})  netcat connect                   ${BB}7${NC})  DNS lookup"
-    echo -e "  ${BB}3${NC})  reverse shell gen                ${BB}8${NC})  WHOIS"
-    echo -e "  ${BB}4${NC})  bind shell                       ${BB}9${NC})  traceroute"
-    echo -e "  ${BB}5${NC})  banner grab                      ${BB}0${NC})  ← Back"
+    echo -e "  ${YB}1${NC})  netcat listener                  ${YB}6${NC})  Port forward (socat)"
+    echo -e "  ${YB}2${NC})  netcat connect                   ${YB}7${NC})  DNS lookup"
+    echo -e "  ${YB}3${NC})  reverse shell gen                ${YB}8${NC})  WHOIS"
+    echo -e "  ${YB}4${NC})  bind shell                       ${YB}9${NC})  traceroute"
+    echo -e "  ${YB}5${NC})  banner grab                      ${YB}0${NC})  ← Back"
     echo ""
     ask "Choose:"; read -r c
     [[ "$c" == "0" ]] && return
@@ -959,12 +943,12 @@ menu_network() {
 menu_notes() {
   while true; do
     hdr "NOTES & FLAG TRACKER"
-    echo -e "  ${WB}1${NC})  Add note                         ${WB}4${NC})  View session log"
-    echo -e "  ${WB}2${NC})  View all notes                   ${WB}5${NC})  Clear notes"
-    echo -e "  ${WB}3${NC})  Submit / save flag               ${WB}0${NC})  ← Back"
+    echo -e "  ${YB}1${NC})  Add note                         ${YB}4${NC})  View session log"
+    echo -e "  ${YB}2${NC})  View all notes                   ${YB}5${NC})  Clear notes"
+    echo -e "  ${YB}3${NC})  Submit / save flag               ${YB}0${NC})  ← Back"
     echo ""
     if [[ -s "$FLAGS_FILE" ]]; then
-      echo -e "  ${GB}🚩 Captured Flags:${NC}"
+      echo -e "  ${GB}Captured Flags:${NC}"
       cat -n "$FLAGS_FILE" | sed 's/^/  /'
       echo ""
     fi
@@ -988,7 +972,7 @@ menu_notes() {
         ask "Flag (e.g. CTF{...}):"; read -r flag
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] $flag" >> "$FLAGS_FILE"
         echo ""
-        echo -e "  ${BG_G}${WB}  🚩 FLAG CAPTURED: $flag  ${NC}"
+        echo -e "  ${BG_G}${WB}  FLAG CAPTURED: $flag  ${NC}"
         echo ""
         ;;
       4)
@@ -1187,16 +1171,16 @@ main_menu() {
     banner
     echo -e "  ${WB}SET TARGET${NC} → type: ${CB}t${NC}   ${WB}TOOL CHECK${NC} → type: ${CB}c${NC}"
     echo ""
-    echo -e "  ${RB}[1]${NC} ${WB}Recon & Enumeration${NC}      ${DIM}nmap, masscan, ports${NC}"
-    echo -e "  ${CB}[2]${NC} ${WB}Web Exploitation${NC}         ${DIM}gobuster, nikto, sqlmap, ffuf${NC}"
-    echo -e "  ${GB}[3]${NC} ${WB}Crypto & Encoding${NC}        ${DIM}base64, rot, xor, rsa, hashes${NC}"
-    echo -e "  ${MB}[4]${NC} ${WB}Steganography${NC}            ${DIM}binwalk, steghide, exiftool${NC}"
+    echo -e "  ${YB}[1]${NC} ${WB}Recon & Enumeration${NC}      ${DIM}nmap, masscan, ports${NC}"
+    echo -e "  ${YB}[2]${NC} ${WB}Web Exploitation${NC}         ${DIM}gobuster, nikto, sqlmap, ffuf${NC}"
+    echo -e "  ${YB}[3]${NC} ${WB}Crypto & Encoding${NC}        ${DIM}base64, rot, xor, rsa, hashes${NC}"
+    echo -e "  ${YB}[4]${NC} ${WB}Steganography${NC}            ${DIM}binwalk, steghide, exiftool${NC}"
     echo -e "  ${YB}[5]${NC} ${WB}Forensics & Memory${NC}       ${DIM}foremost, volatility, pcap${NC}"
-    echo -e "  ${RB}[6]${NC} ${WB}Binary Exploit / PWN${NC}     ${DIM}gdb, checksec, rop, shellcode${NC}"
-    echo -e "  ${CB}[7]${NC} ${WB}Password Cracking${NC}        ${DIM}hashcat, john, hydra${NC}"
-    echo -e "  ${GB}[8]${NC} ${WB}Reverse Engineering${NC}      ${DIM}r2, objdump, jadx, ltrace${NC}"
-    echo -e "  ${BB}[9]${NC} ${WB}Network Tools${NC}            ${DIM}nc, reverse shells, port fwd${NC}"
-    echo -e "  ${WB}[0]${NC} ${WB}Notes & Flag Tracker${NC}     ${DIM}capture flags, session notes${NC}"
+    echo -e "  ${YB}[6]${NC} ${WB}Binary Exploit / PWN${NC}     ${DIM}gdb, checksec, rop, shellcode${NC}"
+    echo -e "  ${YB}[7]${NC} ${WB}Password Cracking${NC}        ${DIM}hashcat, john, hydra${NC}"
+    echo -e "  ${YB}[8]${NC} ${WB}Reverse Engineering${NC}      ${DIM}r2, objdump, jadx, ltrace${NC}"
+    echo -e "  ${YB}[9]${NC} ${WB}Network Tools${NC}            ${DIM}nc, reverse shells, port fwd${NC}"
+    echo -e "  ${YB}[0]${NC} ${WB}Notes & Flag Tracker${NC}     ${DIM}capture flags, session notes${NC}"
     echo -e "  ${YB}[r]${NC} ${WB}Quick Reference${NC}          ${DIM}cheatsheets, payloads, gtfobins${NC}"
     echo ""
     echo -e "  ${DIM}[q] Quit${NC}"
@@ -1222,7 +1206,7 @@ main_menu() {
       c|C) menu_toolcheck ;;
       q|Q|exit|quit)
         clear
-        echo -e "\n  ${CB}☠  AlEnezi Tool signing off. GG and GL!  ☠${NC}\n"
+        echo -e "\n  ${CB}AlEnezi Tool signing off. GG and GL!${NC}\n"
         echo -e "  ${DIM}Flags captured: $(wc -l < "$FLAGS_FILE")   Session: $(wc -l < "$SESSION_LOG") commands${NC}"
         echo -e "  ${DIM}github.com/SiteQ8${NC}\n"
         exit 0
